@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-borgbackup\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 23:57+0000\n"
+"POT-Creation-Date: 2026-12-07 12:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -284,7 +284,13 @@ msgstr ""
 msgid "Invalid environment variable name '%s'."
 msgstr ""
 
-msgid "Invalid remote path '%s'. Use ssh://user@host:port/path or "
+msgid "Invalid remote path '%s'. Remove 'http://' or 'https://'. Borg connects over ssh: use ssh://user@host:port/path or user@host:path."
+msgstr ""
+
+msgid "Invalid remote path '%s'. Use ssh://user@host:port/path (the port is optional and the path must start with '/', e.g. ssh://user@host:23/./repo) or user@host:path."
+msgstr ""
+
+msgid "Invalid remote path '%s'. Use ssh://user@host:port/path or user@host:path (note the colon). Without it, borg creates a local directory instead."
 msgstr ""
 
 msgid "List"
@@ -356,7 +362,7 @@ msgstr ""
 msgid "New quota"
 msgstr ""
 
-msgid "No private key is stored for this client. The public key was "
+msgid "No private key is stored for this client. The public key was pasted in, so the private key never left the client machine."
 msgstr ""
 
 msgid "None"
