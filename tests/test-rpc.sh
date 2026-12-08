@@ -1606,6 +1606,10 @@ else
     # the encrypted repo (special-char passphrase, path with a space).
     SALT_ARCH=$(create_obj "setArchive (bgrpcsalt, email on)" setArchive deleteArchive \
         "$(archive_params bgrpcsalt "$ENC_UUID" "$SRC_DIR" true)") || true
+    # bgrpcquiet has email off: routine output goes only to its log, but
+    # warnings/errors must still reach stdout so cron mails them.
+    QUIET_ARCH=$(create_obj "setArchive (bgrpcquiet, email off)" setArchive deleteArchive \
+        "$(archive_params bgrpcquiet "$ENC_UUID" "$SRC_DIR" false)") || true
     # Two same-day archives of bgrpcsalt-old: with a plain 'bgrpcsalt-*' prune
     # glob, bgrpcsalt's keep-daily rule would prune one of them.
     SALT_OLD=$(create_obj "setArchive (bgrpcsalt-old)" setArchive deleteArchive \
@@ -1684,6 +1688,93 @@ else
         fi
     else
         _fail "scheduled script — $SALT_SCRIPT not generated"
+    fi
+
+    # Email unchecked: what cron would mail is the script's stdout+stderr.
+    # Errors and lock timeouts must appear there; routine INFO lines must not.
+    QUIET_SCRIPT="/var/lib/openmediavault/borgbackup/borgbackup-${QUIET_ARCH:-none}"
+    QUIET_LOG=/var/log/borgbackup/bgrpcquiet.log
+    COMPACT_SCRIPT="/var/lib/openmediavault/borgbackup/borgcompact-${ENC_COMPACT:-none}"
+    REPO_LOCK="/run/lock/omv-borg-$(echo -n "$ENC_DIR" | sha256sum | awk '{print $1}').lock"
+
+    if [ -n "${QUIET_ARCH:-}" ] && [ -x "$QUIET_SCRIPT" ]; then
+        QUIET_RC=0
+        QUIET_OUT=$(bash "$QUIET_SCRIPT" 2>&1 </dev/null) || QUIET_RC=$?
+        if [ $QUIET_RC -eq 0 ] && grep -q "Borg finished successfully" "$QUIET_LOG" 2>/dev/null; then
+            _pass "email off — successful backup logged"
+        else
+            _fail "email off — successful backup not logged (exit $QUIET_RC)" \
+                "$(tail -3 "$QUIET_LOG" 2>/dev/null)"
+        fi
+        if grep -q "INFO:" <<<"$QUIET_OUT"; then
+            _fail "email off — INFO lines leaked to cron output" "${QUIET_OUT:0:200}"
+        else
+            _pass "email off — no INFO lines in cron output on success"
+        fi
+
+        mv "$ENC_DIR" "$ENC_DIR.moved"
+        QUIET_RC=0
+        QUIET_OUT=$(bash "$QUIET_SCRIPT" 2>&1 </dev/null) || QUIET_RC=$?
+        C_RC=0
+        C_OUT=""
+        if [ -x "$COMPACT_SCRIPT" ]; then
+            C_OUT=$(bash "$COMPACT_SCRIPT" 2>&1 </dev/null) || C_RC=$?
+        fi
+        mv "$ENC_DIR.moved" "$ENC_DIR"
+
+        if [ $QUIET_RC -ne 0 ] && grep -q "ERROR: Borg finished with errors" <<<"$QUIET_OUT"; then
+            _pass "email off — backup error reaches cron output"
+        else
+            _fail "email off — backup error missing from cron output (exit $QUIET_RC)" \
+                "${QUIET_OUT:0:200}"
+        fi
+        if tail -5 "$QUIET_LOG" 2>/dev/null | grep -q "ERROR: Borg finished with errors"; then
+            _pass "email off — backup error still written to log"
+        else
+            _fail "email off — backup error not written to log"
+        fi
+
+        if [ -x "$COMPACT_SCRIPT" ]; then
+            if [ $C_RC -ne 0 ] && grep -q "ERROR: Borg compact finished with errors" <<<"$C_OUT"; then
+                _pass "email off — compact error reaches cron output"
+            else
+                _fail "email off — compact error missing from cron output (exit $C_RC)" \
+                    "${C_OUT:0:200}"
+            fi
+        else
+            _fail "email off — compact script $COMPACT_SCRIPT not generated"
+        fi
+
+        # Hold the outer repo lock so both scripts time out waiting for it.
+        flock "$REPO_LOCK" sleep 30 &
+        LOCK_PID=$!
+        sleep 0.5
+        QUIET_RC=0
+        QUIET_OUT=$(BORG_LOCK_WAIT=1 bash "$QUIET_SCRIPT" 2>&1 </dev/null) || QUIET_RC=$?
+        C_RC=0
+        C_OUT=""
+        if [ -x "$COMPACT_SCRIPT" ]; then
+            C_OUT=$(BORG_LOCK_WAIT=1 bash "$COMPACT_SCRIPT" 2>&1 </dev/null) || C_RC=$?
+        fi
+        kill "$LOCK_PID" 2>/dev/null
+        wait "$LOCK_PID" 2>/dev/null
+
+        if [ $QUIET_RC -eq 99 ] && grep -q "ERROR: Failed to acquire outer repo lock" <<<"$QUIET_OUT"; then
+            _pass "email off — backup lock timeout reaches cron output"
+        else
+            _fail "email off — backup lock timeout missing from cron output (exit $QUIET_RC)" \
+                "${QUIET_OUT:0:200}"
+        fi
+        if [ -x "$COMPACT_SCRIPT" ]; then
+            if [ $C_RC -eq 99 ] && grep -q "ERROR: Failed to acquire outer repo lock" <<<"$C_OUT"; then
+                _pass "email off — compact lock timeout reaches cron output"
+            else
+                _fail "email off — compact lock timeout missing from cron output (exit $C_RC)" \
+                    "${C_OUT:0:200}"
+            fi
+        fi
+    else
+        _fail "email off — $QUIET_SCRIPT not generated"
     fi
 
     ENV_FILE="/etc/borgbackup/borg-envvar-$ENC_UUID"
