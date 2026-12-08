@@ -120,6 +120,8 @@ configure_borg_crond:
 {% else %}
 {% set email = '>> ' ~ archiveLogFile ~ ' 2>&1' %}
 {% endif %}
+{# warnings/errors always go to stdout too so cron mails them even with email unchecked #}
+{% set notify = '2>&1 | tee -a ' ~ archiveLogFile %}
 
 {% set extraEnv = envVarDir ~ '/' ~ envVarPrefix ~ archive.reporef %}
 
@@ -173,7 +175,7 @@ configure_borg_{{ archive.uuid }}_cron_file:
 
         info "Waiting for repo lock (${BORG_LOCK_WAIT}s): ${lockfile}" {{ email }}
         if ! flock -w "${BORG_LOCK_WAIT}" 9; then
-          error "Failed to acquire outer repo lock after ${BORG_LOCK_WAIT}s: ${BORG_REPO}" {{ email }}
+          error "Failed to acquire outer repo lock after ${BORG_LOCK_WAIT}s: ${BORG_REPO}" {{ notify }}
           exit 99
         fi
         info "Acquired outer repo lock: ${BORG_REPO}" {{ email }}
@@ -336,9 +338,9 @@ configure_borg_{{ archive.uuid }}_cron_file:
         if [[ "${overall}" == "ok" ]]; then
           info "Borg finished successfully" {{ email }}
         elif [[ "${overall}" == "warn" ]]; then
-          warn "Borg finished with warnings: ${status_msgs[*]}" {{ email }}
+          warn "Borg finished with warnings: ${status_msgs[*]}" {{ notify }}
         else
-          error "Borg finished with errors: ${status_msgs[*]}" {{ email }}
+          error "Borg finished with errors: ${status_msgs[*]}" {{ notify }}
         fi
 
         exit ${global_exit}
@@ -412,6 +414,8 @@ purge_stale_borg_scripts:
 {% else %}
 {% set cemail = '>> ' ~ compactLogFile ~ ' 2>&1' %}
 {% endif %}
+{# warnings/errors always go to stdout too so cron mails them even with email unchecked #}
+{% set cnotify = '2>&1 | tee -a ' ~ compactLogFile %}
 
 {% set cExtraEnv = envVarDir ~ '/' ~ envVarPrefix ~ compact.reporef %}
 
@@ -465,7 +469,7 @@ configure_borg_{{ compact.uuid }}_compact_file:
 
         info "Waiting for repo lock (${BORG_LOCK_WAIT}s): ${lockfile}" {{ cemail }}
         if ! flock -w "${BORG_LOCK_WAIT}" 9; then
-          error "Failed to acquire outer repo lock after ${BORG_LOCK_WAIT}s: ${BORG_REPO}" {{ cemail }}
+          error "Failed to acquire outer repo lock after ${BORG_LOCK_WAIT}s: ${BORG_REPO}" {{ cnotify }}
           exit 99
         fi
         info "Acquired outer repo lock: ${BORG_REPO}" {{ cemail }}
@@ -479,9 +483,9 @@ configure_borg_{{ compact.uuid }}_compact_file:
         if (( compact_exit == 0 )); then
           info "Borg compact finished successfully" {{ cemail }}
         elif (( compact_exit == 1 )); then
-          warn "Borg compact finished with warnings" {{ cemail }}
+          warn "Borg compact finished with warnings" {{ cnotify }}
         else
-          error "Borg compact finished with errors (rc=${compact_exit})" {{ cemail }}
+          error "Borg compact finished with errors (rc=${compact_exit})" {{ cnotify }}
         fi
 
         exit ${compact_exit}
