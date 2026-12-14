@@ -33,7 +33,7 @@ data:
         prop: crontimes
         flexGrow: 2
         sortable: true
-        cellTemplateName: htmlContent
+        cellTemplateName: html
     actions:
       - template: create
         execute:

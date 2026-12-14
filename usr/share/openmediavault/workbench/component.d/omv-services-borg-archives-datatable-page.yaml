@@ -35,14 +35,17 @@ data:
         sortable: true
       - name: _("Includes")
         prop: includes
+        cellTemplateName: html
         flexGrow: 2
         sortable: true
       - name: _("Excludes")
         prop: excludes
+        cellTemplateName: html
         flexGrow: 2
         sortable: true
       - name: _("Run times")
         prop: crontimes
+        cellTemplateName: html
         flexGrow: 1
         sortable: true
     actions:
