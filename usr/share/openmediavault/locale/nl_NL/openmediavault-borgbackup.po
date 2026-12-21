@@ -132,7 +132,7 @@ msgstr ""
 "gebruiker onder Gebruikersbeheer."
 
 msgid "Compact"
-msgstr "Compact"
+msgstr "Compact maken"
 
 msgid "Compact repo ..."
 msgstr "Repo compact maken…"

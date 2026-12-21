@@ -5,6 +5,7 @@
 # 
 # Translators:
 # Raul Fernandez Garcia <raulfg3@gmail.com>, 2024
+# Heather Freelig, 2026
 # 
 #, fuzzy
 msgid ""
@@ -13,7 +14,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 12:04+0000\n"
 "PO-Revision-Date: 2020-05-19 01:27+0000\n"
-"Last-Translator: Raul Fernandez Garcia <raulfg3@gmail.com>, 2024\n"
+"Last-Translator: Heather Freelig, 2026\n"
 "Language-Team: Spanish (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/es/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,16 +23,16 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
 msgid "0 is the fastest compression and 9 is the best compression"
-msgstr "0 es la compresión peor y más rápida  y 9 la mejor y más lenta"
+msgstr "0 es la compresión más rápida y 9 es la mejor compresión"
 
 msgid "5G, 1.5T as examples. Leave blank for no quota."
-msgstr ""
+msgstr "5G, 1.5T como ejemplos. Déjelo en blanco para no establecer cuota."
 
 msgid "All"
 msgstr "Todos"
 
 msgid "Append-only"
-msgstr ""
+msgstr "Solo anexar"
 
 msgid "Archive"
 msgstr "Archivo"
@@ -40,7 +41,7 @@ msgid "Archive info ..."
 msgstr "Información del archivo ..."
 
 msgid "Archive log"
-msgstr ""
+msgstr "Registro del archivo"
 
 msgid "Archives"
 msgstr "Archivos"
@@ -52,21 +53,22 @@ msgid ""
 "Are you sure you want to delete the repo from the plugin and the repo files?"
 " This will delete all repo files!"
 msgstr ""
-"¿Está seguro de que desea eliminar el repositorio del plugin y los archivos "
-"del repositorio? ¡Esto eliminará todos los archivos de repositorio!"
+"¿Está seguro de que desea eliminar el repositorio del complemento y los "
+"archivos del repositorio? ¡Esto eliminará todos los archivos del "
+"repositorio!"
 
 msgid ""
 "Are you sure you want to remove repo from the plugin? This will not delete "
 "any files!"
 msgstr ""
-"¿Está seguro de que desea eliminar el repositorio del plugin? ¡Esto no "
+"¿Está seguro de que desea eliminar el repositorio del complemento? ¡Esto no "
 "eliminará ningún archivo!"
 
 msgid "Backup Options"
-msgstr ""
+msgstr "Opciones de copia de seguridad"
 
 msgid "Base Dir"
-msgstr "Directorio Base"
+msgstr "Directorio base"
 
 msgid ""
 "Base directory to make archive use relative paths. Leave blank to use "
@@ -79,68 +81,72 @@ msgid "BorgBackup"
 msgstr "BorgBackup"
 
 msgid "Change"
-msgstr "Cambio"
+msgstr "Cambiar"
 
 msgid "Change location"
 msgstr "Cambiar ubicación"
 
 msgid "Change passphrase"
-msgstr "Cambiar contraseña"
+msgstr "Cambiar frase de contraseña"
 
 msgid "Change quota"
-msgstr ""
+msgstr "Cambiar cuota"
 
 msgid "Changing quota ..."
-msgstr ""
+msgstr "Cambiando cuota ..."
 
 msgid "Changing repo location ..."
 msgstr "Cambiando ubicación del repositorio ..."
 
 msgid "Check"
-msgstr "Validar"
+msgstr "Comprobar"
 
 msgid "Check all ..."
-msgstr "Revisar todo ..."
+msgstr "Comprobar todo ..."
 
 msgid "Check archives only ..."
-msgstr "Revisar solo archivos ..."
+msgstr "Comprobar solo archivos ..."
 
 msgid "Check repo ..."
-msgstr "Revisar repo ..."
+msgstr "Comprobar repositorio ..."
 
 msgid "Check repos only ..."
-msgstr "Revisar repos únicamente ..."
+msgstr "Comprobar solo repositorios ..."
 
 msgid ""
 "Checked = send email on error or success.<br/>Unchecked = send email on "
 "error only."
 msgstr ""
-"Marcado = enviar correo electrónico en caso de error o éxito. Sin marcar = "
-"enviar correo electrónico solo en caso de error."
+"Marcado = enviar correo electrónico en caso de error o éxito.<br/>Desmarcado"
+" = enviar correo electrónico solo en caso de error."
 
 msgid "Client public key"
-msgstr ""
+msgstr "Clave pública del cliente"
 
 msgid ""
 "Clients connect over SSH as this existing user. Their borg serve access is "
 "written to this user's ~/.ssh/authorized_keys. Do not also add the client "
 "key to this user's profile under User Management."
 msgstr ""
+"Los clientes se conectan por SSH como este usuario existente. Su acceso a "
+"borg serve se escribe en el archivo ~/.ssh/authorized_keys de este usuario. "
+"No añada también la clave del cliente al perfil de este usuario en Gestión "
+"de usuarios."
 
 msgid "Compact"
-msgstr "Comprimir"
+msgstr "Compactar"
 
 msgid "Compact repo ..."
-msgstr "Comprimiendo repositorio ..."
+msgstr "Compactando repositorio ..."
 
 msgid "Compact threshold"
-msgstr ""
+msgstr "Umbral de compactación"
 
 msgid "Compression"
 msgstr "Compresión"
 
 msgid "Compression Type"
-msgstr "Tipo de Compresión"
+msgstr "Tipo de compresión"
 
 msgid "Compression ratio"
 msgstr "Ratio de compresión"
@@ -149,55 +155,55 @@ msgid "Create"
 msgstr "Crear"
 
 msgid "Create archive for ..."
-msgstr "Crear archivo para ..."
+msgstr "Creando archivo para ..."
 
 msgid "Create archive for ... (Dry Run)"
-msgstr ""
+msgstr "Creando archivo para ... (simulacro)"
 
 msgid "Created archive."
 msgstr "Archivo creado."
 
 msgid "Created compact schedule."
-msgstr ""
+msgstr "Programación de compactación creada."
 
 msgid "Created environment variable."
 msgstr "Variable de entorno creada."
 
 msgid "Created repo."
-msgstr "repo creado."
+msgstr "Repositorio creado."
 
 msgid "Created serve client."
-msgstr ""
+msgstr "Cliente de servidor creado."
 
 msgid "Current quota"
-msgstr ""
+msgstr "Cuota actual"
 
 msgid "Daily"
-msgstr ""
+msgstr "Diariamente"
 
 msgid "Day of the month that monthly compact runs (1-31)."
-msgstr ""
+msgstr "Día del mes en el que se ejecuta la compactación mensual (1-31)."
 
 msgid "Day of the week that weekly compact runs."
-msgstr ""
+msgstr "Día de la semana en el que se ejecuta la compactación semanal."
 
 msgid "Delete + Files"
-msgstr "Borrando + Archivos"
+msgstr "Eliminar + Archivos"
 
 msgid "Directory not found"
-msgstr ""
+msgstr "Directorio no encontrado"
 
 msgid "Docs"
 msgstr "Documentación"
 
 msgid "Download private key"
-msgstr ""
+msgstr "Descargar clave privada"
 
 msgid "Download repo keyfile"
-msgstr "Descargando la keyfile del repo"
+msgstr "Descargar archivo de clave del repositorio"
 
 msgid "Dry Run"
-msgstr ""
+msgstr "Simulacro"
 
 msgid "Edit"
 msgstr "Editar"
@@ -209,7 +215,7 @@ msgid "Edit environment variable."
 msgstr "Editar variable de entorno."
 
 msgid "Email"
-msgstr "Email"
+msgstr "Correo electrónico"
 
 msgid "Enable"
 msgstr "Habilitar"
@@ -218,7 +224,7 @@ msgid "Enabled"
 msgstr "Habilitado"
 
 msgid "Encryption"
-msgstr "Encriptación"
+msgstr "Cifrado"
 
 msgid "Environment Variables"
 msgstr "Variables de entorno"
@@ -233,168 +239,191 @@ msgid ""
 "Export file will be created in this directory with a filename matching the "
 "archive name with an extension of .tar.gz."
 msgstr ""
-"El archivo a exportar, será creado en este directorio con un nombre con la "
-"extensión .tar.gz."
+"El archivo de exportación se creará en este directorio con un nombre que "
+"coincida con el nombre del archivo y una extensión .tar.gz."
 
 msgid "Exporting archive ..."
-msgstr ""
+msgstr "Exportando archivo ..."
 
 msgid "Extract"
 msgstr "Extraer"
 
 msgid "Extract archive to directory"
-msgstr "Extrayendo archivos al directorio"
+msgstr "Extraer archivo al directorio"
 
 msgid "Extract archive to tar file"
-msgstr "Extrayendo archivos al fichero tar"
+msgstr "Extraer archivo a un archivo tar"
 
 msgid "Extracting archive ..."
-msgstr ""
+msgstr "Extrayendo archivo ..."
 
 msgid "Failed to create temporary directory."
-msgstr ""
+msgstr "No se pudo crear el directorio temporal."
 
 msgid "Failed to find "
-msgstr "Error al buscar"
+msgstr "No se pudo encontrar"
 
 msgid "Failed to get keyfile!"
-msgstr "¡error al cargar la keyfile!"
+msgstr "¡No se pudo obtener el archivo de clave!"
 
 msgid "Failed to remove "
-msgstr "Error al borrar"
+msgstr "No se pudo eliminar"
 
 msgid "Fri"
-msgstr ""
+msgstr "Vie"
 
 msgid "Friday"
-msgstr ""
+msgstr "Viernes"
 
 msgid "General"
-msgstr ""
+msgstr "General"
 
 msgid ""
 "Gives a merged, versioned view of the files in the archives. EXPERIMENTAL"
 msgstr ""
-"Proporciona una vista fusionada y versionada de los archivos en las "
-"carpetas. EXPERIMENTAL"
+"Proporciona una vista fusionada y versionada de los archivos en los archivos"
+" de almacenamiento. EXPERIMENTAL"
 
 msgid "Hooks / Advanced"
-msgstr ""
+msgstr "Ganchos / Avanzado"
 
 msgid "Hour of the day that daily backups run."
-msgstr ""
+msgstr "Hora del día en la que se ejecutan las copias de seguridad diarias."
 
 msgid "Hour of the day that daily compact runs."
-msgstr ""
+msgstr "Hora del día en la que se ejecuta la compactación diaria."
 
 msgid "Hour of the day that monthly backups run."
-msgstr ""
+msgstr "Hora del día en la que se ejecutan las copias de seguridad mensuales."
 
 msgid "Hour of the day that monthly compact runs."
-msgstr ""
+msgstr "Hora del día en la que se ejecuta la compactación mensual."
 
 msgid "Hour of the day that weekly backups run."
-msgstr ""
+msgstr "Hora del día en la que se ejecutan las copias de seguridad semanales."
 
 msgid "Hour of the day that weekly compact runs."
-msgstr ""
+msgstr "Hora del día en la que se ejecuta la compactación semanal."
 
 msgid "Hour of the day that yearly backups run."
-msgstr ""
+msgstr "Hora del día en la que se ejecutan las copias de seguridad anuales."
 
 msgid ""
 "If this is enabled, borg won't span filesystem partitions within a backup "
 "point."
 msgstr ""
-"Si está habilitado, borg no abarcará las particiones del sistema de archivos"
-" dentro de un punto de backup."
+"Si está habilitado, borg no abarcará particiones del sistema de archivos "
+"dentro de un punto de copia de seguridad."
 
 msgid "Includes"
-msgstr "Incluye"
+msgstr "Incluidos"
 
 msgid "Info"
 msgstr "Información"
 
 msgid "Invalid environment variable name '%s'."
-msgstr ""
+msgstr "Nombre de variable de entorno no válido '%s'."
 
 msgid ""
 "Invalid remote path '%s'. Remove 'http://' or 'https://'. Borg connects over"
 " ssh: use ssh://user@host:port/path or user@host:path."
 msgstr ""
+"Ruta remota no válida '%s'. Elimine 'http://' o 'https://'. Borg se conecta "
+"por ssh: use ssh://user@host:port/path o user@host:path."
 
 msgid ""
 "Invalid remote path '%s'. Use ssh://user@host:port/path (the port is "
 "optional and the path must start with '/', e.g. ssh://user@host:23/./repo) "
 "or user@host:path."
 msgstr ""
+"Ruta remota no válida '%s'. Use ssh://user@host:port/path (el puerto es "
+"opcional y la ruta debe empezar por '/', p. ej., ssh://user@host:23/./repo) "
+"o user@host:path."
 
 msgid ""
 "Invalid remote path '%s'. Use ssh://user@host:port/path or user@host:path "
 "(note the colon). Without it, borg creates a local directory instead."
 msgstr ""
+"Ruta remota no válida '%s'. Use ssh://user@host:port/path o user@host:path "
+"(observe los dos puntos). Sin ellos, borg crea un directorio local en su "
+"lugar."
 
 msgid "List"
-msgstr "Lista"
+msgstr "Listar"
 
 msgid "Local"
 msgstr "Local"
 
 msgid "Login user"
-msgstr ""
+msgstr "Usuario de inicio de sesión"
 
 msgid "Maintenance"
-msgstr ""
+msgstr "Mantenimiento"
 
 msgid "Minute after the hour that daily backups run."
 msgstr ""
+"Minuto después de la hora en el que se ejecutan las copias de seguridad "
+"diarias."
 
 msgid "Minute after the hour that daily compact runs."
 msgstr ""
+"Minuto después de la hora en el que se ejecuta la compactación diaria."
 
 msgid "Minute after the hour that hourly backups run."
 msgstr ""
+"Minuto después de la hora en el que se ejecutan las copias de seguridad cada"
+" hora."
 
 msgid "Minute after the hour that monthly backups run."
 msgstr ""
+"Minuto después de la hora en el que se ejecutan las copias de seguridad "
+"mensuales."
 
 msgid "Minute after the hour that monthly compact runs."
 msgstr ""
+"Minuto después de la hora en el que se ejecuta la compactación mensual."
 
 msgid "Minute after the hour that weekly backups run."
 msgstr ""
+"Minuto después de la hora en el que se ejecutan las copias de seguridad "
+"semanales."
 
 msgid "Minute after the hour that weekly compact runs."
 msgstr ""
+"Minuto después de la hora en el que se ejecuta la compactación semanal."
 
 msgid "Minute after the hour that yearly backups run."
 msgstr ""
+"Minuto después de la hora en el que se ejecutan las copias de seguridad "
+"anuales."
 
 msgid "Mon"
-msgstr ""
+msgstr "Lun"
 
 msgid "Monday"
-msgstr ""
+msgstr "Lunes"
 
 msgid "Monthly"
-msgstr ""
+msgstr "Mensualmente"
 
 msgid "Mount"
-msgstr "Montaje"
+msgstr "Montar"
 
 msgid "Mount repo"
-msgstr "Montando el repositorio"
+msgstr "Montar repositorio"
 
 msgid "Mounted"
 msgstr "Montado"
 
 msgid "Mounting repo ..."
-msgstr "Montando repo ..."
+msgstr "Montando repositorio ..."
 
 msgid ""
 "Must have ssh keys setup.  Remote path should be in the form&#58;  "
 "user@hostname&#58;path  or  ssh&#58;//user@hostname&#58;port/path"
 msgstr ""
+"Debe tener configuradas claves ssh. La ruta remota debe tener el formato "
+"&#58;  user@hostname&#58;path  o  ssh&#58;//user@hostname&#58;port/path"
 
 msgid "Name"
 msgstr "Nombre"
@@ -403,30 +432,33 @@ msgid "Name/Prefix"
 msgstr "Nombre/Prefijo"
 
 msgid "New quota"
-msgstr ""
+msgstr "Nueva cuota"
 
 msgid ""
 "No private key is stored for this client. The public key was pasted in, so "
 "the private key never left the client machine."
 msgstr ""
+"No hay ninguna clave privada almacenada para este cliente. La clave pública "
+"se pegó manualmente, por lo que la clave privada nunca salió del equipo "
+"cliente."
 
 msgid "None"
 msgstr "Ninguno"
 
 msgid "Number of daily backups to keep."
-msgstr ""
+msgstr "Número de copias de seguridad diarias que se conservarán."
 
 msgid "Number of hourly backups to keep."
-msgstr ""
+msgstr "Número de copias de seguridad cada hora que se conservarán."
 
 msgid "Number of monthly backups to keep."
-msgstr ""
+msgstr "Número de copias de seguridad mensuales que se conservarán."
 
 msgid "Number of weekly backups to keep."
-msgstr ""
+msgstr "Número de copias de seguridad semanales que se conservarán."
 
 msgid "Number of yearly backups to keep."
-msgstr ""
+msgstr "Número de copias de seguridad anuales que se conservarán."
 
 msgid "One filesystem only"
 msgstr "Un sistema de archivos únicamente"
@@ -435,16 +467,19 @@ msgid "Original location"
 msgstr "Ubicación original"
 
 msgid "Output verbose list of files and directories."
-msgstr "Muestra una lista detallada de archivos y directorios."
+msgstr "Mostrar una lista detallada de archivos y directorios."
 
 msgid "Passphrase"
-msgstr "Contraseña"
+msgstr "Frase de contraseña"
 
 msgid ""
 "Paste the client's OpenSSH public key. Leave blank to generate an ed25519 "
 "key pair automatically - you can then download the private key from the "
 "Serve list."
 msgstr ""
+"Pegue la clave pública OpenSSH del cliente. Déjelo en blanco para generar "
+"automáticamente un par de claves ed25519; después podrá descargar la clave "
+"privada desde la lista Servidor."
 
 msgid "Post-script"
 msgstr "Post-script"
@@ -453,16 +488,16 @@ msgid "Pre-script"
 msgstr "Pre-script"
 
 msgid "Private key stored"
-msgstr ""
+msgstr "Clave privada almacenada"
 
 msgid "Put a new line or comma between each directory"
-msgstr ""
+msgstr "Ponga una nueva línea o una coma entre cada directorio"
 
 msgid "Quota has been changed."
-msgstr ""
+msgstr "La cuota ha sido cambiada."
 
 msgid "Rate limit"
-msgstr "Limite de Ancho de Banda"
+msgstr "Límite de velocidad"
 
 msgid "Remote"
 msgstr "Remoto"
@@ -474,10 +509,10 @@ msgid "Remote path"
 msgstr "Ruta remota"
 
 msgid "Remote path is required."
-msgstr ""
+msgstr "La ruta remota es obligatoria."
 
 msgid "Remove"
-msgstr "Eliminando"
+msgstr "Eliminar"
 
 msgid "Repo"
 msgstr "Repositorio"
@@ -492,68 +527,71 @@ msgid "Repo info ..."
 msgstr "Información del repositorio ..."
 
 msgid "Repo is in use. Delete archives associated with this repo first!"
-msgstr "Repo en uso. !Borre archivos asociados a este repo primero!"
+msgstr ""
+"El repositorio está en uso. ¡Elimine primero los archivos asociados a este "
+"repositorio!"
 
 msgid "Repo location has been changed."
-msgstr "La ubicación del repo ha cambiado."
+msgstr "La ubicación del repositorio ha sido cambiada."
 
 msgid ""
 "Repo will be mounted as a subfolder in the shared folder with the same name "
 "as the repo."
 msgstr ""
-"El repositorio será montado como una sub-carpeta en la carpeta compartida "
-"con el mismo nombre del repo."
+"El repositorio se montará como una subcarpeta en la carpeta compartida con "
+"el mismo nombre que el repositorio."
 
 msgid "Repos"
 msgstr "Repositorios"
 
 msgid "Repos only"
-msgstr "Solo Repositorios"
+msgstr "Solo repositorios"
 
 msgid "Retain daily"
-msgstr "Retener diariamente"
+msgstr "Conservar diariamente"
 
 msgid "Retain hourly"
-msgstr "Retener 1 hora"
+msgstr "Conservar cada hora"
 
 msgid "Retain monthly"
-msgstr "retener 1 mes"
+msgstr "Conservar mensualmente"
 
 msgid "Retain weekly"
-msgstr "retener 1 semana"
+msgstr "Conservar semanalmente"
 
 msgid "Retain yearly"
-msgstr "retener 1 año"
+msgstr "Conservar anualmente"
 
 msgid "Retention and Schedule"
-msgstr ""
+msgstr "Retención y programación"
 
 msgid "Run"
 msgstr "Ejecutar"
 
 msgid "Run compact after backup and prune"
 msgstr ""
+"Ejecutar compactación después de la copia de seguridad y la depuración"
 
 msgid "Run compact daily."
-msgstr ""
+msgstr "Ejecutar compactación diariamente."
 
 msgid "Run compact for ..."
-msgstr ""
+msgstr "Ejecutando compactación para ..."
 
 msgid "Run compact monthly."
-msgstr ""
+msgstr "Ejecutar compactación mensualmente."
 
 msgid "Run compact weekly."
-msgstr ""
+msgstr "Ejecutar compactación semanalmente."
 
 msgid "Run daily cron job."
-msgstr ""
+msgstr "Ejecutar tarea programada diaria."
 
 msgid "Run hourly cron job."
-msgstr ""
+msgstr "Ejecutar tarea programada cada hora."
 
 msgid "Run monthly cron job."
-msgstr ""
+msgstr "Ejecutar tarea programada mensual."
 
 msgid "Run script from this path after backup."
 msgstr "Ejecute el script desde esta ruta después de la copia de seguridad."
@@ -562,55 +600,55 @@ msgid "Run script from this path before backup."
 msgstr "Ejecute el script desde esta ruta antes de la copia de seguridad."
 
 msgid "Run times"
-msgstr ""
+msgstr "Horas de ejecución"
 
 msgid "Run weekly cron job."
-msgstr ""
+msgstr "Ejecutar tarea programada semanal."
 
 msgid "Run with progress"
-msgstr ""
+msgstr "Ejecutar con progreso"
 
 msgid "Run yearly cron job."
-msgstr ""
+msgstr "Ejecutar tarea programada anual."
 
 msgid "Runtime / Output"
-msgstr ""
+msgstr "Ejecución / Salida"
 
 msgid "Sat"
-msgstr ""
+msgstr "Sáb"
 
 msgid "Saturday"
-msgstr ""
+msgstr "Sábado"
 
 msgid "Schedule"
-msgstr ""
+msgstr "Programación"
 
 msgid "Select a repo ..."
-msgstr "Seleccionar un repositorio ..."
+msgstr "Seleccione un repositorio ..."
 
 msgid "Select a shared folder or choose the original location."
-msgstr ""
+msgstr "Seleccione una carpeta compartida o elija la ubicación original."
 
 msgid "Select a user ..."
-msgstr ""
+msgstr "Seleccione un usuario ..."
 
 msgid "Select an archive ..."
-msgstr "Seleccionar un archivo ..."
+msgstr "Seleccione un archivo ..."
 
 msgid "Serve"
-msgstr ""
+msgstr "Servidor"
 
 msgid "Set minimum threshold for saved space in percent"
-msgstr ""
+msgstr "Establezca el umbral mínimo para el espacio ahorrado en porcentaje"
 
 msgid "Set minimum threshold for saved space in percent."
-msgstr ""
+msgstr "Establezca el umbral mínimo para el espacio ahorrado en porcentaje."
 
 msgid ""
 "Set remote network upload rate limit in kiByte/s (default&#58; 0=unlimited)."
 msgstr ""
-"Establezca el límite de velocidad de carga de la red remota en kiByte / s "
-"(predeterminado&#58; 0=unlimited)."
+"Establezca el límite de velocidad de subida de la red remota en kiByte/s "
+"(predeterminado&#58; 0=ilimitado)."
 
 msgid "Shared Folder"
 msgstr "Carpeta compartida"
@@ -622,51 +660,56 @@ msgid "SharedFolderRef"
 msgstr "SharedFolderRef"
 
 msgid "Skip init"
-msgstr "saltar inicio"
+msgstr "Omitir inicialización"
 
 msgid "Skip initialization to import existing repo."
-msgstr "saltar inicio para importar el repo. existente."
+msgstr "Omitir la inicialización para importar un repositorio existente."
 
 msgid "Storage quota"
-msgstr ""
+msgstr "Cuota de almacenamiento"
 
 msgid "Sun"
-msgstr ""
+msgstr "Dom"
 
 msgid "Sunday"
-msgstr ""
+msgstr "Domingo"
 
 msgid "Target shared folder"
-msgstr ""
+msgstr "Carpeta compartida de destino"
 
 msgid ""
 "The client can add archives but cannot delete or prune existing ones "
 "(ransomware protection). Prune/compact this repo yourself from the Compact "
 "tab."
 msgstr ""
+"El cliente puede añadir archivos, pero no puede eliminar ni depurar los "
+"existentes (protección contra ransomware). Depure o compacte este "
+"repositorio usted mismo desde la pestaña Compactar."
 
 msgid ""
 "The client is restricted to this folder (borg serve --restrict-to-path). Its"
 " repositories must live here."
 msgstr ""
+"El cliente está restringido a esta carpeta (borg serve --restrict-to-path). "
+"Sus repositorios deben ubicarse aquí."
 
 msgid "The user '%s' does not exist."
-msgstr ""
+msgstr "El usuario '%s' no existe."
 
 msgid "Threshold"
-msgstr ""
+msgstr "Umbral"
 
 msgid "Thu"
-msgstr ""
+msgstr "Jue"
 
 msgid "Thursday"
-msgstr ""
+msgstr "Jueves"
 
 msgid "Tue"
-msgstr ""
+msgstr "Mar"
 
 msgid "Tuesday"
-msgstr ""
+msgstr "Martes"
 
 msgid "Type"
 msgstr "Tipo"
@@ -675,16 +718,16 @@ msgid "Unmount"
 msgstr "Desmontar"
 
 msgid "Unmounting repo ..."
-msgstr "Desmontando repo ..."
+msgstr "Desmontando repositorio ..."
 
 msgid "Updated compact schedule."
-msgstr ""
+msgstr "Programación de compactación actualizada."
 
 msgid "Updated serve client."
-msgstr ""
+msgstr "Cliente de servidor actualizado."
 
 msgid "Uses value as prefix for archive name."
-msgstr "Usa el valor como prefijo del nombre de archivo"
+msgstr "Usa el valor como prefijo para el nombre del archivo."
 
 msgid "Value"
 msgstr "Valor"
@@ -696,16 +739,16 @@ msgid "Versions"
 msgstr "Versiones"
 
 msgid "View Log"
-msgstr ""
+msgstr "Ver registro"
 
 msgid "Wed"
-msgstr ""
+msgstr "Mié"
 
 msgid "Wednesday"
-msgstr ""
+msgstr "Miércoles"
 
 msgid "Weekly"
-msgstr ""
+msgstr "Semanalmente"
 
 msgid "You must move the repo files before changing the location."
 msgstr ""
@@ -715,73 +758,73 @@ msgid "borgbackup"
 msgstr "borgbackup"
 
 msgid "daily"
-msgstr ""
+msgstr "diariamente"
 
 msgid "daily hour"
-msgstr ""
+msgstr "hora diaria"
 
 msgid "daily minute"
-msgstr ""
+msgstr "minuto diario"
 
 msgid "extract logs ..."
-msgstr ""
+msgstr "extraer registros ..."
 
 msgid "hourly"
-msgstr ""
+msgstr "cada hora"
 
 msgid "hourly minute"
-msgstr ""
+msgstr "minuto de cada hora"
 
 msgid "logs"
-msgstr ""
+msgstr "registros"
 
 msgid "lz4 - super fast / low compression"
-msgstr "lz4 - super rápido / baja compresión"
+msgstr "lz4 - superrápido / baja compresión"
 
 msgid "lzma - even slower / even higher compression"
-msgstr "lzma - más lento / mayor compresión"
+msgstr "lzma - aún más lento / compresión aún mayor"
 
 msgid "monthly"
-msgstr ""
+msgstr "mensualmente"
 
 msgid "monthly day"
-msgstr ""
+msgstr "día mensual"
 
 msgid "monthly hour"
-msgstr ""
+msgstr "hora mensual"
 
 msgid "monthly minute"
-msgstr ""
+msgstr "minuto mensual"
 
 msgid "n/a"
 msgstr "n/d"
 
 msgid "omv-extras wiki"
-msgstr "omv-extras wiki"
+msgstr "wiki de omv-extras"
 
 msgid "weekly"
-msgstr ""
+msgstr "semanalmente"
 
 msgid "weekly day"
-msgstr ""
+msgstr "día semanal"
 
 msgid "weekly hour"
-msgstr ""
+msgstr "hora semanal"
 
 msgid "weekly minute"
-msgstr ""
+msgstr "minuto semanal"
 
 msgid "yearly"
-msgstr ""
+msgstr "anualmente"
 
 msgid "yearly hour"
-msgstr ""
+msgstr "hora anual"
 
 msgid "yearly minute"
-msgstr ""
+msgstr "minuto anual"
 
 msgid "zlib - less fast / higher compression"
 msgstr "zlib - menos rápido / mayor compresión"
 
 msgid "zstd - super fast / medium compression"
-msgstr "zstd - super rápido / compresión media"
+msgstr "zstd - superrápido / compresión media"
