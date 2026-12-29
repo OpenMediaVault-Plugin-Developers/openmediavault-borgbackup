@@ -863,6 +863,23 @@ class OMVRpcServiceBorgBackup extends \OMV\Rpc\ServiceAbstract
         return $copy->getCommandLine();
     }
 
+    private function isBorgWarning($exitStatus): bool
+    {
+        // 1 is the generic warning, 100-127 are the modern warning codes.
+        // Exclude 126 and 127 because the shell uses them for "cannot
+        // execute" and "command not found".
+        return (1 === $exitStatus) || ($exitStatus >= 100 && $exitStatus <= 125);
+    }
+
+    private function appendArchiveLog($name, $bgOutputFilename): void
+    {
+        $logFile = sprintf("/var/log/borgbackup/%s.log", $name);
+        $content = file_get_contents($bgOutputFilename);
+        if ($content !== false) {
+            file_put_contents($logFile, $content, FILE_APPEND);
+        }
+    }
+
     private function cleanArray($csvList): string
     {
         $list = str_replace(',', PHP_EOL, $csvList);
@@ -962,7 +979,7 @@ class OMVRpcServiceBorgBackup extends \OMV\Rpc\ServiceAbstract
                 foreach ($includes as $dirs) {
                     $cmdArgs[] = escapeshellarg($dirs);
                 }
-                $excludes = explode(',', $archive->get('exclude'));
+                $excludes = array_filter(explode(',', $archive->get('exclude')), 'strlen');
                 foreach ($excludes as $dirs) {
                     $cmdArgs[] = sprintf('--exclude %s', escapeshellarg($dirs));
                 }
@@ -985,8 +1002,14 @@ class OMVRpcServiceBorgBackup extends \OMV\Rpc\ServiceAbstract
                     )));
                 $this->writeBgProcOutput($bgOutputFilename, sprintf('Command: %s', $this->printableCmd($cmd)));
                 $this->writeBgProcOutput($bgOutputFilename, PHP_EOL.PHP_EOL);
-                if (0 !== $this->exec($cmdLine, $output, $bgOutputFilename)) {
-                    throw new \OMV\ExecException($cmd, $output);
+                $exitStatus = $this->exec($cmdLine, $output, $bgOutputFilename);
+                if ($this->isBorgWarning($exitStatus)) {
+                    // The archive was created, so continue.
+                    $this->writeBgProcOutput($bgOutputFilename, PHP_EOL . PHP_EOL .
+                        sprintf('Borg finished with warnings (rc %d)', $exitStatus) . PHP_EOL);
+                } elseif (0 !== $exitStatus) {
+                    $this->appendArchiveLog($archive->get('name'), $bgOutputFilename);
+                    throw new \OMV\ExecException($cmd, $output, $exitStatus);
                 }
                 // If borg stats are not present at the end of the output (e.g. because
                 // the output was truncated at 128MB), append borg info --last 1 so the
@@ -1031,11 +1054,7 @@ class OMVRpcServiceBorgBackup extends \OMV\Rpc\ServiceAbstract
                     $this->exec($cmdLine, $output, $bgOutputFilename);
                 }
                 // Append this run's output to the persistent archive log
-                $logFile = sprintf("/var/log/borgbackup/%s.log", $archive->get('name'));
-                $content = file_get_contents($bgOutputFilename);
-                if ($content !== false) {
-                    file_put_contents($logFile, $content, FILE_APPEND);
-                }
+                $this->appendArchiveLog($archive->get('name'), $bgOutputFilename);
                 // return
                 return $output;
             }
