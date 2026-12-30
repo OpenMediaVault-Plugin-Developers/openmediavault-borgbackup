@@ -1,3 +1,11 @@
+openmediavault-borgbackup (8.2.7) stable; urgency=low
+
+  * Continue on borg warning exit codes and show the code in the output
+  * Write output to archive log when borg create fails
+  * Include exit code in the borg create exception; skip empty excludes
+
+ -- OpenMediaVault Plugin Developers <plugins@omv-extras.org>  Wed, 30 Dec 2026 00:26:18 +0000
+
 openmediavault-borgbackup (8.2.6) stable; urgency=low
 
   * Set datatable column template to html due to omv 8.9 defaulting to text now
